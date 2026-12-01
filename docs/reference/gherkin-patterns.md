@@ -128,4 +128,4 @@ Scenario Outline: Cutoff at each configured limit
 
 ## Source
 
-From [`skills/bdd-craft/references/gherkin-patterns.md`](../../skills/bdd-craft/references/gherkin-patterns.md)
+From [`skills/bdd-craft/references/gherkin-patterns.md`](https://github.com/isaacgraper/skills/blob/main/skills/bdd-craft/references/gherkin-patterns.md)

@@ -77,4 +77,4 @@ Rank by **impact × likelihood**, not by how easy the test is:
 
 ## Source
 
-From [`skills/break-the-box/references/coverage-patterns.md`](../../skills/break-the-box/references/coverage-patterns.md)
+From [`skills/break-the-box/references/coverage-patterns.md`](https://github.com/isaacgraper/skills/blob/main/skills/break-the-box/references/coverage-patterns.md)

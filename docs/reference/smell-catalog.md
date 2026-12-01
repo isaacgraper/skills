@@ -51,4 +51,4 @@ Use these names in the review table so findings are comparable across suites.
 
 ## Source
 
-From [`skills/test-taste/references/smell-catalog.md`](../../skills/test-taste/references/smell-catalog.md)
+From [`skills/test-taste/references/smell-catalog.md`](https://github.com/isaacgraper/skills/blob/main/skills/test-taste/references/smell-catalog.md)

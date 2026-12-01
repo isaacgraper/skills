@@ -16,7 +16,7 @@ They are a side-effect of learning what makes a test suite trustworthy versus on
 
 ## License
 
-MIT License — see [LICENSE](../LICENSE) for details.
+MIT License — see [LICENSE](https://github.com/isaacgraper/skills/blob/main/LICENSE) for details.
 
 ## Contributing
 

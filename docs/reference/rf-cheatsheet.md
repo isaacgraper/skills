@@ -153,4 +153,4 @@ Precedence: `--include` then `--exclude`; tag patterns support `AND`, `OR`, `NOT
 
 ## Source
 
-From [`skills/rf-tests/references/rf-cheatsheet.md`](../../skills/rf-tests/references/rf-cheatsheet.md)
+From [`skills/rf-tests/references/rf-cheatsheet.md`](https://github.com/isaacgraper/skills/blob/main/skills/rf-tests/references/rf-cheatsheet.md)
