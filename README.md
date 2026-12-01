@@ -29,17 +29,17 @@ cp -r skills ~/.opencode/skill/testing-skills
 
 ## Reference
 
-[test-taste](skills/test-taste/SKILL.md) - Auditing an existing suite, choosing a layer, picking an oracle, deciding on a test double.
+- [test-taste](skills/test-taste/SKILL.md) - Auditing an existing suite, choosing a layer, picking an oracle, deciding on a test double.
 
-[break-the-box](skills/break-the-box/SKILL.md) - Deriving test cases from a spec without reading implementation. Hunting coverage gaps.
+- [break-the-box](skills/break-the-box/SKILL.md) - Deriving test cases from a spec without reading implementation. Hunting coverage gaps.
 
-[bdd-craft](skills/bdd-craft/SKILL.md) - Turning a story, spec, or manual procedure into executable `Given/When/Then` scenarios.
+- [bdd-craft](skills/bdd-craft/SKILL.md) - Turning a story, spec, or manual procedure into executable `Given/When/Then` scenarios.
 
-[rf-tests](skills/rf-tests/SKILL.md) - Writing, refactoring, or reviewing a Robot Framework `.robot` suite.
+- [rf-tests](skills/rf-tests/SKILL.md) - Writing, refactoring, or reviewing a Robot Framework `.robot` suite.
 
-[rf-keywords](skills/rf-keywords/SKILL.md) - Building a keyword library or custom Python keyword.
+- [rf-keywords](skills/rf-keywords/SKILL.md) - Building a keyword library or custom Python keyword.
 
-[rf-runs](skills/rf-runs/SKILL.md) - Running suites, selecting subsets, diagnosing why a run failed.
+- [rf-runs](skills/rf-runs/SKILL.md) - Running suites, selecting subsets, diagnosing why a run failed.
 
 ---
 
