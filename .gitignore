@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+site/
+*.egg-info/
+.DS_Store

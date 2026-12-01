@@ -1,6 +1,4 @@
-# skills
-
-Portable testing skills for SDETs, QA engineers, and test engineers — helping you write, review, and run tests that catch real regressions.
+Portable testing skills for SDETs, QA engineers, and test engineers: Helping you write, review, and run tests that catch real (even physical) cases.
 
 ---
 
@@ -31,159 +29,22 @@ cp -r skills ~/.opencode/skill/testing-skills
 
 ---
 
-## The skills
+## Reference
 
-| Skill | When to use it | What you get |
-| :--- | :--- | :--- |
-| [`break-the-box`](skills/break-the-box/SKILL.md) | Deriving test cases from a spec without reading implementation. Hunting coverage gaps. | `01_brief.md` — state×event matrix, boundaries, timing windows, ranked gaps |
-| [`bdd-craft`](skills/bdd-craft/SKILL.md) | Turning a story, spec, or manual procedure into executable `Given/When/Then` scenarios. | `02_scenarios.md` — reviewed scenarios with literal steps, bounded outcomes, traceability |
-| [`rf-tests`](skills/rf-tests/SKILL.md) | Writing, refactoring, or reviewing a Robot Framework `.robot` suite. | `03_suite.robot` — self-contained, literal, guarded teardown, dry-run clean |
-| [`rf-keywords`](skills/rf-keywords/SKILL.md) | Building a keyword library or custom Python keyword. | Python library with typed args, readable failures, no pass-through wrappers |
-| [`rf-runs`](skills/rf-runs/SKILL.md) | Running suites, selecting subsets, diagnosing why a run failed. | Run report with product/test/harness triage |
-| [`test-taste`](skills/test-taste/SKILL.md) | Auditing an existing suite, choosing a layer, picking an oracle, deciding on a test double. | `04_review.md` — findings table with file:line, concrete rewrite, principle violated |
+(test-taste)[skills/test-taste/SKILL.md] - Auditing an existing suite, choosing a layer, picking an oracle, deciding on a test double.
 
----
+(break-the-box)[skills/break-the-box/SKILL.md] - Deriving test cases from a spec without reading implementation. Hunting coverage gaps.
 
-## The deliverable: a Test Case Pack
+(bdd-craft)[skills/bdd-craft/SKILL.md] - Turning a story, spec, or manual procedure into executable `Given/When/Then` scenarios.
 
-Every skill emits one artifact. Together they form a pack — same shape, every feature, every team:
+(rf-tests)[skills/rf-tests/SKILL.md] - Writing, refactoring, or reviewing a Robot Framework `.robot` suite.
 
-```
-<feature>/
-├── 01_brief.md        coverage matrix, risks, boundaries, ranked gaps   (break-the-box)
-├── 02_scenarios.md    reviewed Given/When/Then, one per behavior        (bdd-craft)
-├── 03_suite.robot     the executable suite                              (rf-tests)
-├── 04_review.md       findings with file:line and rewrites              (test-taste)
-└── results/           output.xml + run report                           (rf-runs)
-```
+(rf-keywords)[skills/rf-keywords/SKILL.md] - Building a keyword library or custom Python keyword.
 
-Every artifact starts with the same header:
-
-```yaml
----
-pack: CHECKOUT
-artifact: scenarios        # brief | scenarios | suite | review | run
-feature: Apply a discount code
-ticket: STORY-123
-owner_skill: bdd-craft
-status: draft              # draft -> reviewed -> implemented -> verified | blocked
-oracle: total equals the discounted price
-evidence: post-submit total read before teardown
-updated: 2026-01-15
----
-```
-
-Same fields, same status vocabulary, every time. A reviewer opens `01` to judge coverage, `02` to judge intent, `03` to judge implementation, `04` to judge quality.
+(rf-runs)[skills/rf-runs/SKILL.md] | Running suites, selecting subsets, diagnosing why a run failed.
 
 ---
 
-## Cross-framework example
+## Stay tuned
 
-The skills are framework-agnostic. Same flow works for pytest, Selenium, Playwright, REST Assured, Cypress.
-
-### Before — common smells (`examples/api/before_flaky.py`)
-
-```python
-def test_create_post_flaky():
-    payload = {"title": "foo", "body": "bar", "userId": 1}
-    r = requests.post(f"{BASE}/posts", json=payload)  # no timeout
-    time.sleep(2)                                      # static sleep
-    assert r.status_code == 201                        # weak oracle
-    # no cleanup, no verification
-```
-
-### After — `test-taste` + `bdd-craft` applied (`examples/api/after_clean.py`)
-
-```python
-def test_create_post_returns_resource_with_id():
-    payload = {"title": "foo", "body": "bar", "userId": 1}
-    r = requests.post(f"{BASE}/posts", json=payload, timeout=5)
-    assert r.status_code == 201
-    data = r.json()
-    assert data["id"] is not None          # narrow oracle
-    assert data["title"] == "foo"
-    assert data["body"] == "bar"
-    assert data["userId"] == 1
-    requests.delete(f"{BASE}/posts/{data['id']}", timeout=5)  # cleanup
-```
-
-### Scenarios (`examples/api/scenarios.md`)
-
-```gherkin
-Scenario: Creating a valid post returns the created resource with an id
-  Given the API is reachable
-  When the client posts a valid title, body, and userId
-  Then the response status is 201
-  And the returned JSON contains a non-null id
-  And the title, body, and userId match the request
-```
-
-### Transformation
-
-| Smell | Before | After | Principle |
-| :--- | :--- | :--- | :--- |
-| Static sleep | `time.sleep(2)` | removed / poll with timeout | Determinism |
-| No timeout | `requests.post(...)` | `requests.post(..., timeout=5)` | Determinism |
-| Weak oracle | `status_code == 201` | `status_code == 201` + `id` + echoed fields | Oracle quality |
-| No cleanup | (missing) | `DELETE` in teardown | Evidence survival |
-| No baseline | (assumed) | documented in `Given` | Determinism |
-| Boundary gaps | happy path only | 3 boundary scenarios | Coverage |
-
-Run it:
-```bash
-pytest examples/api/before_flaky.py -v   # passes, but flaky
-pytest examples/api/after_clean.py -v   # passes, explicit
-```
-
----
-
-## Recipes
-
-`RECIPES.md` shows end-to-end flows with exact prompts:
-
-1. **New feature from spec** → `break-the-box` → `bdd-craft` → `rf-tests` → `rf-runs`
-2. **Field bug → regression test** → `break-the-box` → `bdd-craft` → `rf-tests`
-3. **Release audit** → `test-taste` (file:line findings, triage, "do first" list)
-4. **Manual procedure → executable** → `bdd-craft` (manual steps marked, limitations listed)
-5. **Red run diagnosis** → `rf-runs` (classify each failure, next action)
-
----
-
-## Principles baked in
-
-- **Declarative name, literal step** — product language in the title, real keyword with literal args in the step
-- **One behavior per test** — if the name needs "and", split it
-- **Wait for conditions, never for time** — `Wait Until Keyword Succeeds`, explicit timeout, no blind sleep
-- **Prove the outcome before teardown** — evidence survives the reset
-- **Narrowest oracle** — a dedicated field beats a generic state string
-- **No wrapper keywords** — three literal lines are clearer than one hidden name
-- **Triage before fix** — product defect / test-design defect / harness defect, written down
-- **Faults in their own suite** — functional proves function, fault proves detection and recovery
-
----
-
-## Layout
-
-```
-skills/
-├── README.md
-├── RECIPES.md
-├── examples/
-│   └── api/
-│       ├── before_flaky.py
-│       ├── after_clean.py
-│       └── scenarios.md
-└── skills/
-    └── <skill-name>/
-        ├── SKILL.md
-        ├── assets/
-        └── references/
-```
-
-Each skill is self-contained: `SKILL.md` holds the judgment, `assets/` holds the template it hands back, `references/` holds detail loaded only when needed. No skill depends on a specific product, vendor, or repository.
-
----
-
-## Stay updated
-
-Watch the repository for new skills and improvements. The judgment compounds.
+Watch the repository for new skills and improvements.

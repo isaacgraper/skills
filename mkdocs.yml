@@ -1,0 +1,86 @@
+site_name: Testing Skills
+site_description: Portable testing skills for SDETs, QA engineers, and test engineers
+site_url: https://isaacgraper.github.io/skills/
+repo_url: https://github.com/isaacgraper/skills
+repo_name: isaacgraper/skills
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - toc:
+      permalink: true
+      title: On this page
+
+nav:
+  - Home: index.md
+  - Skills:
+      - Overview: skills/index.md
+      - Break the Box: skills/break-the-box.md
+      - BDD Craft: skills/bdd-craft.md
+      - RF Tests: skills/rf-tests.md
+      - RF Keywords: skills/rf-keywords.md
+      - RF Runs: skills/rf-runs.md
+      - Test Taste: skills/test-taste.md
+  - Worked Example: examples/pack-overview.md
+  - Recipes: recipes.md
+  - Reference:
+      - Gherkin Patterns: reference/gherkin-patterns.md
+      - RF Cheatsheet: reference/rf-cheatsheet.md
+      - Coverage Patterns: reference/coverage-patterns.md
+      - Smell Catalog: reference/smell-catalog.md
+  - About: about.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/isaacgraper/skills
+  generator: false
