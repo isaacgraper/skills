@@ -2,8 +2,6 @@
 
 Portable testing skills for SDETs, QA engineers, and test engineers: Helping you write, review, and run tests that catch real (even physical) cases.
 
----
-
 ## Why these skills exist
 
 Agents don't have testing taste.
@@ -13,8 +11,6 @@ I've seen agents write tests that pass today but assert the wrong thing — chec
 These skills encode the judgment that separates a test suite that *looks* correct from one that *is* correct. They are a side-effect of years of hardware-in-the-loop validation on embedded appliances — where you cannot mock the actuator, the sensor, or the mains, and where a reset in teardown erases the only evidence you had.
 
 AI doesn't replace testing expertise; it amplifies what you can get out of it. So learn to test. It's extremely valuable.
-
----
 
 ## Install
 
