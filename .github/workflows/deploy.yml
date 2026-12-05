@@ -20,18 +20,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history for page revision dates
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Install MkDocs and plugins
-        run: |
-          pip install mkdocs mkdocs-material mkdocs-git-revision-date-localized-plugin pymdown-extensions
+      - name: Install Zensical
+        run: pip install -r requirements-docs.txt
 
       - name: Build site
-        run: mkdocs build --strict --site-dir site
+        run: zensical build --strict --clean
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
